@@ -11,6 +11,24 @@ namespace Copipet.Forms
     /// </summary>
     internal static class DialogPlacement
     {
+        /// <summary>画面の拡大率（100%=1.0）。AutoScaleMode.Dpi のフォーム用で、トップ画面と同じ求め方。</summary>
+        public static float MeasureScale(Form form)
+        {
+            try
+            {
+                float dpi = form.CurrentAutoScaleDimensions.Width;
+                if (dpi > 0) return Math.Max(1f, dpi / 96f);
+            }
+            catch (Exception)
+            {
+                // 取得できない環境では下の方法で求める
+            }
+            using (Graphics g = form.CreateGraphics())
+            {
+                return Math.Max(1f, g.DpiX / 96f);
+            }
+        }
+
         /// <summary>
         /// 作業領域より大きければ minimumSize まで縮め、はみ出していれば内側へ動かす。
         /// 縮めても収まらない場合は、タイトルバーが隠れないよう上端を作業領域に合わせる。
