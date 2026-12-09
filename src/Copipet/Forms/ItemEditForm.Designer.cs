@@ -60,6 +60,9 @@ namespace Copipet.Forms
             // textContent
             //
             this.textContent.AcceptsReturn = true;
+            this.textContent.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textContent.Location = new System.Drawing.Point(12, 92);
             this.textContent.Multiline = true;
             this.textContent.Name = "textContent";
@@ -69,6 +72,7 @@ namespace Copipet.Forms
             //
             // buttonSave
             //
+            this.buttonSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonSave.Location = new System.Drawing.Point(286, 354);
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(88, 32);
@@ -79,6 +83,7 @@ namespace Copipet.Forms
             //
             // buttonBack
             //
+            this.buttonBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonBack.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonBack.Location = new System.Drawing.Point(380, 354);
             this.buttonBack.Name = "buttonBack";

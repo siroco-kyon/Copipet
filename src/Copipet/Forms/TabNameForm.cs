@@ -25,6 +25,13 @@ namespace Copipet.Forms
             ThemeHelper.ApplyToDialog(this, palette, buttonSave);
         }
 
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e); // ここで親ウィンドウの中央に置かれる
+            // 画面の外やタスクバーの裏にはみ出していれば内側へ動かす（小さい画面なので縮めはしない）
+            DialogPlacement.FitToWorkingArea(this, Size);
+        }
+
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData == (Keys.Control | Keys.S))
