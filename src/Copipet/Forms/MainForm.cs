@@ -725,11 +725,17 @@ namespace Copipet.Forms
             panelTabs.Bounds = Scaled(l.Margin, l.Margin, l.ContentWidth, l.TabAreaHeight);
 
             int top = l.Margin + l.TabAreaHeight + l.Margin;
+            const int settingsWidth = 32, editWidth = 72, barHeight = 28, barGap = 6;
+
+            // 拡大率が高く、画面（タスクバーを除く範囲）に収まらないときは、ボタン欄を低くして収める。
+            // ボタン欄はスクロールできるので、すべてのボタンに届く。最低でも2段ぶんは残す
             int viewport = l.VisibleRows * (l.ButtonHeight + l.Gap) - l.Gap;
+            int maxViewport = (int)(AvailableClientHeight() / _scale) - (top + 10 + barHeight + 10);
+            int minViewport = l.ButtonHeight * 2 + l.Gap;
+            viewport = Math.Max(minViewport, Math.Min(viewport, maxViewport));
             panelItems.Bounds = Scaled(l.Margin, top, l.ContentWidth, viewport);
 
             int statusTop = top + viewport + 10;
-            const int settingsWidth = 32, editWidth = 72, barHeight = 28, barGap = 6;
             int settingsLeft = l.Margin + l.ContentWidth - settingsWidth;
             int editLeft = settingsLeft - barGap - editWidth;
             labelStatus.Bounds = Scaled(l.Margin, statusTop, editLeft - barGap - l.Margin, barHeight);
@@ -743,6 +749,13 @@ namespace Copipet.Forms
 
             if (center) CenterToScreen();
             else KeepOnScreen();
+        }
+
+        /// <summary>いま表示している画面の作業領域（タスクバーを除く）のうち、ウィンドウの内側に使える高さ。</summary>
+        private int AvailableClientHeight()
+        {
+            int frame = Height - ClientSize.Height; // タイトルバーと枠の高さ
+            return Screen.FromControl(this).WorkingArea.Height - frame;
         }
 
         private void KeepOnScreen()
