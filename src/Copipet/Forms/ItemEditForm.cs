@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 using Copipet.Models;
 using Copipet.Services;
@@ -29,6 +30,16 @@ namespace Copipet.Forms
             // 表示用に改行を CRLF に揃える（TextBox は LF だけだと改行されないため）
             textContent.Text = (content ?? string.Empty).Replace("\r\n", "\n").Replace('\r', '\n').Replace("\n", "\r\n");
             ThemeHelper.ApplyToDialog(this, palette, buttonSave);
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e); // ここで親ウィンドウの中央に置かれる
+
+            // 画面に収まらない環境では、内容欄を縮めて（4行ぶんは残す）作業領域に収める。
+            // 「保存」「戻る」は下端に固定してあるので、縮めても見える位置に残る。
+            int shrinkable = Math.Max(0, textContent.Height - Font.Height * 4);
+            DialogPlacement.FitToWorkingArea(this, new Size(Width, Height - shrinkable));
         }
 
         protected override void OnShown(EventArgs e)
