@@ -42,6 +42,8 @@ namespace Copipet.Forms
             //
             // textTitle
             //
+            this.textTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textTitle.Location = new System.Drawing.Point(12, 34);
             this.textTitle.MaxLength = 30;
             this.textTitle.Name = "textTitle";
@@ -105,13 +107,14 @@ namespace Copipet.Forms
             this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.buttonBack);
             this.Font = new System.Drawing.Font("Yu Gothic UI", 9.75F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.KeyPreview = true;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ItemEditForm";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
+            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "コピー内容の編集";
             this.ResumeLayout(false);

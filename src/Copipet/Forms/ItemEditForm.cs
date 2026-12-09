@@ -34,12 +34,44 @@ namespace Copipet.Forms
 
         protected override void OnLoad(EventArgs e)
         {
+            ArrangeControls();
             base.OnLoad(e); // ここで親ウィンドウの中央に置かれる
 
-            // 画面に収まらない環境では、内容欄を縮めて（4行ぶんは残す）作業領域に収める。
-            // 「保存」「戻る」は下端に固定してあるので、縮めても見える位置に残る。
-            int shrinkable = Math.Max(0, textContent.Height - Font.Height * 4);
-            DialogPlacement.FitToWorkingArea(this, new Size(Width, Height - shrinkable));
+            // 画面に収まらない環境では、最小サイズ（内容欄4行ぶん）まで縮めて作業領域に収める
+            DialogPlacement.FitToWorkingArea(this, MinimumSize);
+        }
+
+        /// <summary>
+        /// 部品の配置と画面の大きさを、100% 表示時の値に拡大率を掛けて決める（トップ画面と同じ方式）。
+        /// Windows Forms の自動拡大に任せていたら、拡大率 150% の環境でウィンドウと部品の大きさが合わず、
+        /// 「保存」「戻る」が見えなくなったため。
+        /// 先に画面の大きさを決めてから部品を置く（逆だと、下端・右端に追従する部品が動いてしまう）。
+        /// </summary>
+        private void ArrangeControls()
+        {
+            const int margin = 12, width = 480, contentHeight = 250;
+            const int buttonWidth = 88, buttonHeight = 32, buttonGap = 6, minWidth = 320;
+            float scale = DialogPlacement.MeasureScale(this);
+            int S(int value) => (int)Math.Round(value * scale);
+
+            int titleTop = S(margin) + labelTitle.Height + S(5);
+            int labelContentTop = titleTop + textTitle.Height + S(11);
+            int contentTop = labelContentTop + labelContent.Height + S(5);
+            int buttonTop = contentTop + S(contentHeight + margin);
+            int inner = S(width - margin * 2);
+
+            Size frame = Size - ClientSize; // タイトルバーと枠
+            ClientSize = new Size(S(width), buttonTop + S(buttonHeight + margin));
+
+            labelTitle.Location = new Point(S(margin), S(margin));
+            textTitle.SetBounds(S(margin), titleTop, inner, textTitle.Height);
+            labelContent.Location = new Point(S(margin), labelContentTop);
+            textContent.SetBounds(S(margin), contentTop, inner, S(contentHeight));
+            buttonBack.SetBounds(S(width - margin - buttonWidth), buttonTop, S(buttonWidth), S(buttonHeight));
+            buttonSave.SetBounds(buttonBack.Left - S(buttonGap + buttonWidth), buttonTop, S(buttonWidth), S(buttonHeight));
+
+            // 小さくしても、内容欄の4行ぶんと「保存」「戻る」は残る大きさまで
+            MinimumSize = frame + new Size(S(minWidth), contentTop + Font.Height * 4 + S(margin + buttonHeight + margin));
         }
 
         protected override void OnShown(EventArgs e)
